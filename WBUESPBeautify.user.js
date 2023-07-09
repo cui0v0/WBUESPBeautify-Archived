@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WBUESPBeautify
 // @namespace    http://tampermonkey.net/
-// @version      0.2
+// @version      0.5
 // @description  WBUESP美化
 // @author       Simprole
 // @match        http://jw.wbu.edu.cn/jsxsd/*
@@ -9,7 +9,7 @@
 // @icon         https://www.wbu.edu.cn/_upload/tpl/00/a9/169/template169/images/favicon.ico
 // @run-at       document-start
 // @resource css https://s1.hdslb.com/bfs/static/jinkela/long/font/medium.css
-// @require      https://libs.baidu.com/jquery/2.0.0/jquery.min.js
+// @resource icon https://gitee.com/dmaker/simpage/raw/master/iconfont.css
 // @grant        unsafeWindow
 // @grant        GM_addStyle
 // @grant        GM_getResourceText
@@ -18,12 +18,123 @@
 unsafeWindow.onload=function(){
     //import HarmonyOS font
     GM_addStyle(GM_getResourceText("css"));
+    //external icons
+    GM_addStyle(GM_getResourceText("icon"));
+    //hide ori icons
+    $("body").append($('<style type="text/css">.block1 img,.block2 img,.block3 img,.block4 img,.block5 img,.block6 img,.block7 img,.block8 img,.block9 img,.block10 img,.block11 img,.block12 img{visibility: hidden;</style>'));
     //external css style
-    $("body").append($('<style type="text/css">body,div,dl,dt,p,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,form,fieldset,input,textarea,select,blockquote,th,td,a,span,div {padding:0;margin:0;font-size: 15px;font-family: "HarmonyOS_Medium"} .Nsb_menu_pw,.Nsb_menu {line-height: 41px;background-color: #2377fe;background-image:none;}.Nsb_menu_pw {box-shadow: 0px 5px 5px rgba(0,0,0,0.3);}.Nsb_menu a:hover {background-position: none;color:#d5d5d5;background-color:#0451ce;transition-duration: 0.5s;background-image:none;transform: translateY(1px);height: 40px;}.Nsb_menu a {color: #ffffff;font-weight: normal;}.menu_cn a {padding: 0 37px}.button{font-size:15px;background-image: none;padding-left: 15px;padding-right: 15px;height: 30px;background-color: #2377fe;border: #2377fe;border-radius: 20px;box-shadow: 0px 2px 4px rgba(0,0,0,0.3);font-family: "HarmonyOS_Medium";}.button:hover{transition-duration: 0.5s;height: 29px;background-color: #0451ce;border: #0451ce;border-radius: 20px;margin-top: calc(1px);box-shadow: 0px 1px 2px rgba(0,0,0,0.7);color:#d5d5d5;}</style>'));
+    $("body").append($('<style type="text/css">body,div,dl,dt,p,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,form,fieldset,input,textarea,select,blockquote,th,td,a,span,div {padding:0;margin:0;font-size: 15px;font-family: "HarmonyOS_Medium"}.Nsb_menu_pw,.Nsb_menu {height: 41px;line-height: 41px;background-color: #2377fe;background-image:none;left: 50%;position: relative;transform: translateX(-50%);}.Nsb_menu_pw {box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.3);}.Nsb_menu a {color: #fff;font-weight: normal;border-radius: 2px;}.Nsb_menu a:hover {background-position: none;color:#d5d5d5;background-color:#1144B6;transition-duration: 0.5s;background-image:none;/* transform: translateY(1px); */margin-top: 1px;margin-bottom: -1px;height: 40px;border-radius: 20px;}.Nsb_top_menu {position: absolute;top: 33%;background-color: #599FFE;border-radius: 20px;box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.3);}.Nsb_top_menu ul {border:none;background: #2377fe;border-radius: 20px;padding: 3px;}.Nsb_top_menu_nc {height: inherit;font-size: 1em;line-height: 2em;padding: 0 0.75em 0 1em;color: #fff;-webkit-user-select: none;user-select: none;cursor: pointer;}.Nsb_top_menu span {visibility: hidden;}.Nsb_top_menu_id img{visibility: hidden;}.menu_cn a {padding: 0 2em;font-size: 1.0625em;}.iconfont {position: absolute;font-size: 75px;left: 50%;transform: translateX(-50%);top: 15px;}.menu_cn ul{left: 50%;position: relative;transform: translateX(-50%);width: max-content;}.Nsb_top_logo {left: 0px;}.Nsb_rights {height: max-content;line-height: normal;}.Nsb_pw .info{text-align: center;font-size: 0.5em;color: #000;}.info .heart{color: #ff0081;}</style>'));
     //in-page styles
-    $("body").append($('<style type="text/css">.block1,.block2,.block3,.block4,.block5,.block6,.block7,.block8,.block9,.block10,.block11,.block12{box-shadow: 0px 4px 4px rgba(0,0,0,0.3);}.block1tex,.block2tex{left:0px;position: relative;top: 200px;text-align: center;}.block1text{width:auto;height: auto;position: relative;text-align: center;left: 50%;top: 42%;transform: translate(-30%,-90%);}.block3tex,.block4tex,.block5tex,.block6tex{left:0px;position: relative;top: 100px;text-align: center;}.block7tex,.block8tex,.block9tex,.block10tex,.block11tex,.block12tex{left:0px;position: relative;top: 97px;text-align: center;}.block5 img{position: absolute;left: 50%;top: 30%;transform: translate(-50%,-25%);}.block6 img{width: 67px;height: 79px;position: absolute;left: 50%;top: 30%;transform: translate(-50%,-35%);}.block1app{visibility: hidden;}.block1pc{visibility: hidden;}.block2:hover,.block3:hover,.block4:hover,.block5:hover,.block6:hover,.block7:hover,.block8:hover,.block9:hover,.block10:hover,.block11:hover,.block12:hover{transition-duration: 0.5s;box-shadow: 0px 1px 2px rgba(0,0,0,0.7);transform: translateY(2px);color:#dfdfdf;}</style>'));
+    $("body").append($('<style type="text/css">.icon-xuanke,.icon-yonghu {font-size: 75px;top: 88px;}.icon-yonghu:before {cursor: pointer;position: absolute;transform: translateX(-145%);}.block1,.block2,.block3,.block4,.block5,.block6,.block7,.block8,.block9,.block10,.block11,.block12{position: absolute;box-shadow: 0px 4px 4px rgba(0,0,0,0.3);}.block1tex,.block2tex{-webkit-user-select: none;user-select: none;left:0px;position: relative;top: 200px;text-align: center;}.block1text{width:auto;height: auto;position: relative;text-align: center;left: 50%;top: 42%;transform: translate(-30%,-90%);}.block3tex,.block4tex,.block5tex,.block6tex{left:50%;position: absolute;top: 100px;text-align: center;transform: translateX(-50%);}.block7tex,.block8tex,.block9tex,.block10tex,.block11tex,.block12tex{left:50%;transform: translateX(-50%);position: absolute;top: 97px;text-align: center;width: max-content;}.block1app{visibility: hidden;}.block1pc{visibility: hidden;}.block2:hover,.block3:hover,.block4:hover,.block5:hover,.block6:hover,.block7:hover,.block8:hover,.block9:hover,.block10:hover,.block11:hover,.block12:hover{transition-duration: 0.5s;box-shadow: 0px 1px 2px rgba(0,0,0,0.7);transform: translateY(2px);color:#dfdfdf;}</style>'));
+    //deep page
+    $("body").append($('<style type="text/css">.Nsb_r_list_tdfy {border: none;}.Nsb_layout_l {margin-bottom: 1em;float: left;width: 11.25em;height: max-content;margin-top: 1em;border-radius: 1em;box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.3);border:none;padding-bottom: 0.5em;}.Nsb_l_list ul {padding-bottom: 4px;width: inherit;border-bottom: none;}.Nsb_l_list h4 {margin: 4px 0 0 0;padding: 6px 0;font-size: 17px;font-weight: bold;background-color: #2377FE;border-radius: 15px 15px 0 0;box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.3);color: #fff;background-image: none;width: inherit;text-align: center;}.Nsb_l_list li {margin: 0;width: inherit;}.Nsb_l_list a {color: #000;padding: 4px 0px;text-align: center;position: relative;width: inherit;}.Nsb_l_list a:hover {color: #fff;transition-duration: 0.5s;border-radius: 1em;background: #7AB7FE;margin-top: 1px;margin-bottom: -1px;}.Nsb_l_list .Nsb_l_list_now {background: #599FFE;color: #fff;padding: 4px 0;box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.3);}.Nsb_l_list .Nsb_l_list_now:hover {transition-duration: 0.5s;border-radius: 15px;background: #A6D3FE;}.Nsb_r_title {font-family: "HarmonyOS_Medium";font-size: 1.125em;font-weight: bold;color: #000;height: max-content;line-height: 1.5em;text-shadow: 0px 2px 2px rgba(0, 0, 0, 0.4);letter-spacing: 1px;margin: 0 0 0.5em 0;text-align: center;}.button {font-size: 18px;background-image: none;background-color: #2377fe;border: #2377fe;border-radius: 20px;box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.3);font-family: "HarmonyOS_Medium";padding: 5px 10px 5px 15px;position: relative;/* left: 50%;transform: translateX(-50%); */letter-spacing: 5px;text-align: center;height: min-content;}.button:hover {transition-duration: 0.5s;background-color: #1144B6;border: #1144B6;margin-top: 1px;margin-bottom: -1px;box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.7);color: #d5d5d5;}.Nsb_r_title button{left: 50%;transform: translateX(-50%);}.Nsb_pw {width: auto;margin: 0 2rem;}.Nsb_l_list_top {height: 0;}.Nsb_layout_r {margin-left: 11.25em;padding: 1.5em 0 0 1.5em;}.Nsb_r_list_fy2 input {width: 2em;height: 1em;text-align: center;border: 0.2em solid;border-color: black;border-radius: 1.5em;border-color: #2377fe;background-color: #8DDCFF;color: #000;font-size: 1em;background-image: none;}.Nsb_r_list_fy div, .Nsb_r_list_fy span, .Nsb_r_list_fy a {height: 1.5em;line-height: 1.5em;}.Nsb_r_list_fy4 {background: none;}.Nsb_r_list_fy4 a {width: 3em;text-align: center;background: #2377fe;margin: 0 0.1em;border-radius: 2em;color: #fff;font-weight: bold;box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.3);-webkit-user-select: none;user-select: none;}.Nsb_r_list_fy4 .disabled {color: #000;background: #1144B6;box-shadow: none;}</style>'));
+
+    //name color reset
+    document.getElementById("Top1_divLoginName").style="";
+    //add title for hide names func
+    document.getElementById("Top1_divLoginName").title = "点击切换个人信息展示";
+    let info = document.createElement("div");
+    info.innerHTML = "Beautified with <span class='heart'>❤</span><span class='info'> by Simprole</span>"
+    info.className = "info";
+    document.getElementById("Footer1_divCopyright").appendChild(info);
+    //change sub page title
+    if(document.getElementsByClassName("Nsb_r_title")[0]){
+        document.getElementsByClassName("Nsb_r_title")[0].innerHTML = document.getElementsByClassName("Nsb_l_list_now")[0].innerHTML;
+    }
+    //setup page flip btn style
+    if(document.getElementById("PagingControl1_btnPrevPage")){
+        let prevbtn = document.getElementById("PagingControl1_btnPrevPage");
+        let nextbtn = document.getElementById("PagingControl1_btnNextPage");
+        prevbtn.innerHTML = "<";
+        nextbtn.innerHTML = ">";
+        if(prevbtn.attributes.disabled){
+            prevbtn.className = "disabled";
+            nextbtn.className = "disabled";
+        }
+    }
+    //setup homepage icons
+    if(document.getElementsByClassName("block1")[0]){
+        let icon1 = document.createElement("span");
+        let icon2 = document.createElement("span");
+        let icon3 = document.createElement("span");
+        let icon4 = document.createElement("span");
+        let icon5 = document.createElement("span");
+        let icon6 = document.createElement("span");
+        let icon7 = document.createElement("span");
+        let icon8 = document.createElement("span");
+        let icon9 = document.createElement("span");
+        let icon10 = document.createElement("span");
+        let icon11 = document.createElement("span");
+        let icon12 = document.createElement("span");
+
+        icon1.className = "iconfont icon-yonghu";
+        icon2.className = "iconfont icon-xuanke";
+        icon3.className = "iconfont icon-pingjiao";
+        icon4.className = "iconfont icon-jiejuefangan";
+        icon5.className = "iconfont icon-icon-test";
+        icon6.className = "iconfont icon-gonggao-xianxing";
+        icon7.className = "iconfont icon-chengji";
+        icon8.className = "iconfont icon-rili";
+        icon9.className = "iconfont icon-jihua";
+        icon10.className = "iconfont icon-chengji";
+        icon11.className = "iconfont icon-xuejiyidongguanli";
+        icon12.className = "iconfont icon-zaixianbaoming";
+
+    //fix missing block6
+        if(!document.getElementsByClassName("block6")[0]){
+            let block6 = document.createElement("div");
+            block6.innerHTML = document.getElementsByClassName("wap")[0].getElementsByTagName("a")[4].innerHTML;
+            block6.className = "block6";
+            document.getElementsByClassName("wap")[0].getElementsByTagName("a")[4].innerHTML = "";
+            document.getElementsByClassName("wap")[0].getElementsByTagName("a")[4].appendChild(block6);
+        }
+        document.getElementsByClassName("block1")[0].appendChild(icon1);
+        document.getElementsByClassName("block2")[0].appendChild(icon2);
+        document.getElementsByClassName("block3")[0].appendChild(icon3);
+        document.getElementsByClassName("block4")[0].appendChild(icon4);
+        document.getElementsByClassName("block5")[0].appendChild(icon5);
+        document.getElementsByClassName("block6")[0].appendChild(icon6);
+        document.getElementsByClassName("block7")[0].appendChild(icon7);
+        document.getElementsByClassName("block8")[0].appendChild(icon8);
+        document.getElementsByClassName("block9")[0].appendChild(icon9);
+        document.getElementsByClassName("block10")[0].appendChild(icon10);
+        document.getElementsByClassName("block11")[0].appendChild(icon11);
+        document.getElementsByClassName("block12")[0].appendChild(icon12);
+        //add title for hide names func
+        document.getElementsByClassName("icon-yonghu")[0].title="点击切换个人信息展示";
+    }
+
     //hide personal info
-    $("body").append($('<script>let name_top = document.getElementById("Top1_divLoginName");let origin_name_top = name_top.innerHTML;let name_inner = document.getElementsByClassName("block1text")[0];var origin_name_inner;if(document.getElementsByClassName("block1text")[0]){origin_name_inner= name_inner.innerHTML;}function name_hide_top(){if(origin_name_top==name_top.innerHTML){name_top.innerHTML = "个人信息已隐藏";}else{name_top.innerHTML = origin_name_top;}}function name_hide_inner(){if(origin_name_inner==name_inner.innerHTML){name_inner.innerHTML = "个人信息已隐藏";}else{name_inner.innerHTML = origin_name_inner;}}function name_hide(){if(document.getElementsByClassName("block1text")[0]){name_hide_top();name_hide_inner();}else{name_hide_top();}}name_top.addEventListener("click", name_hide);name_inner.addEventListener("click", name_hide);</script>'));
-    //fix missing block
-    $("body").append($('<script>if(!document.getElementsByClassName("block6")[0]){let block6 = document.createElement("div");block6.innerHTML = document.getElementsByClassName("wap")[0].getElementsByTagName("a")[4].innerHTML;block6.className = "block6";document.getElementsByClassName("wap")[0].getElementsByTagName("a")[4].innerHTML = "";document.getElementsByClassName("wap")[0].getElementsByTagName("a")[4].appendChild(block6);}</script>'));
+    let name_top = document.getElementById("Top1_divLoginName");
+    let origin_name_top = name_top.innerHTML;
+    let name_inner;
+    var origin_name_inner;
+    if(document.getElementsByClassName("block1text")[0]){
+        name_inner = document.getElementsByClassName("block1text")[0];
+        origin_name_inner= name_inner.innerHTML;
+        document.getElementsByClassName("icon-yonghu")[0].addEventListener("click", name_hide);
+    }
+    function name_hide_top(){
+        if(origin_name_top==name_top.innerHTML){
+            name_top.innerHTML = "个人信息已隐藏";
+        }else{
+            name_top.innerHTML = origin_name_top;
+        }
+    }
+    function name_hide_inner(){
+        if(origin_name_inner==name_inner.innerHTML){
+            name_inner.innerHTML = "个人信息已隐藏";
+        }else{
+            name_inner.innerHTML = origin_name_inner;
+        }
+    }
+    function name_hide(){
+        if(document.getElementsByClassName("block1text")[0]){
+            name_hide_top();
+            name_hide_inner();
+        }else{
+            name_hide_top();
+        }
+    }
+    name_top.addEventListener("click", name_hide);
 }
