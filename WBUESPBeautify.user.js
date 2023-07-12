@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WBUESPBeautify
 // @namespace    http://tampermonkey.net/
-// @version      0.8
+// @version      0.8.5
 // @description  WBUESP美化
 // @author       Simprole
 // @match        http://jw.wbu.edu.cn/jsxsd/*
@@ -10,7 +10,8 @@
 // @run-at       document-start
 // @resource css https://s1.hdslb.com/bfs/static/jinkela/long/font/medium.css
 // @resource icon https://gitee.com/dmaker/simpage/raw/master/iconfont.css
-// @require      https://libs.baidu.com/jquery/2.0.0/jquery.min.js
+// @require      https://cdn.staticfile.org/jquery/3.4.0/jquery.min.js
+// @require      https://cdn.staticfile.org/jquery-cookie/1.4.1/jquery.cookie.min.js
 // @grant        unsafeWindow
 // @grant        GM_addStyle
 // @grant        GM_getResourceText
@@ -27,7 +28,7 @@
     //external css style
     $("body").append($('<style type="text/css">body,div,dl,dt,p,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,form,fieldset,input,textarea,select,blockquote,th,td,a,span,div {padding:0;margin:0;font-size: 15px;font-family: "HarmonyOS_Medium"}.Nsb_menu_pw,.Nsb_menu {height: 41px;line-height: 41px;background-color: #2377fe;background-image:none;left: 50%;position: relative;transform: translateX(-50%);}.Nsb_menu_pw {box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.3);}.Nsb_menu a {color: #fff;font-weight: normal;border-radius: 2px;}.Nsb_menu a:hover {background-position: none;color:#d5d5d5;background-color:#1144B6;transition-duration: 0.3s;background-image:none;margin-top: 1px;margin-bottom: -1px;height: 40px;border-radius: 20px;}.Nsb_top_menu {position: absolute;top: 33%;background-color: #599FFE;border-radius: 20px;box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.3);}.Nsb_top_menu ul {border:none;background: #2377fe;border-radius: 20px;padding: 3px;box-shadow: -1px 0px 3px rgba(0, 0, 0, 0.3);}.Nsb_top_menu_nc {height: inherit;font-size: 1em;line-height: 2em;padding: 0 0.75em 0 1em;color: #fff;-webkit-user-select: none;user-select: none;cursor: pointer;}.Nsb_top_menu_nc:hover {color:#d5d5d5;transform: translateY(1px);transition-duration: 0.3s;}.Nsb_top_menu span {visibility: hidden;}.Nsb_top_menu_id img{visibility: hidden;}.menu_cn a {padding: 0 2em;font-size: 1.0625em;}.iconfont {position: absolute;font-size: 75px;left: 50%;transform: translateX(-50%);top: 15px;}.menu_cn ul{left: 50%;position: relative;transform: translateX(-50%);width: max-content;}.Nsb_top_logo {left: 0px;}.Nsb_rights {height: max-content;line-height: normal;}.info{text-align: center;font-size: 0.5rem;color: #000;}.info .heart{color: #ff0081;}</style>'));
     //in-page styles
-    $("body").append($('<style type="text/css">.icon-xuanke,.icon-yonghu {font-size: 75px;top: 80px;}.icon-yonghu{left: 22.5%!important;position: absolute;transform: translateX(-240%);cursor: pointer;}.icon-yonghu:hover{color: #d5d5d5;transform: translate(-240%,1px);transition-duration: 0.3s;}.block1,.block2,.block3,.block4,.block5,.block6,.block7,.block8,.block9,.block10,.block11,.block12{box-shadow: 0px 4px 4px rgba(0,0,0,0.3);}.block1tex,.block2tex{-webkit-user-select: none;user-select: none;left:0px;position: relative;top: 12.5em;text-align: center;}.block1text{width:auto;height: auto;position: relative;text-align: center;left: 50%;top: 42%;transform: translate(-30%,-90%);}.block3tex,.block4tex,.block5tex,.block6tex{left:50%;position: absolute;top: 6.25em;text-align: center;transform: translateX(-50%);}.block7tex,.block8tex,.block9tex,.block10tex,.block11tex,.block12tex{left:50%;transform: translateX(-50%);position: absolute;top: 6em;text-align: center;width: max-content;}.block1app{visibility: hidden;}.block1pc{visibility: hidden;}.block2:hover,.block3:hover,.block4:hover,.block5:hover,.block6:hover,.block7:hover,.block8:hover,.block9:hover,.block10:hover,.block11:hover,.block12:hover{transition-duration: 0.3s;box-shadow: 0px 1px 2px rgba(0,0,0,0.7);transform: translateY(2px);color:#dfdfdf;}</style>'));
+    $("body").append($('<style type="text/css">.icon-xuanke,.icon-yonghu {font-size: 75px;top: 80px;}.icon-yonghu{left: 22.5%!important;position: absolute;transform: translateX(-240%);cursor: pointer;}.icon-yonghu:hover{color: #d5d5d5;transform: translate(-240%,1px);transition-duration: 0.3s;}.block1,.block2,.block3,.block4,.block5,.block6,.block7,.block8,.block9,.block10,.block11,.block12{box-shadow: 0px 4px 4px rgba(0,0,0,0.3);}.block1tex,.block2tex{-webkit-user-select: none;user-select: none;left:0px;position: relative;top: 12.5rem;text-align: center;}.block1text{width:auto;height: auto;position: relative;text-align: center;left: 50%;top: 42%;transform: translate(-30%,-90%);}.block3tex,.block4tex,.block5tex,.block6tex{left:50%;position: absolute;top: 6.25rem;text-align: center;transform: translateX(-50%);}.block7tex,.block8tex,.block9tex,.block10tex,.block11tex,.block12tex{left:50%;transform: translateX(-50%);position: absolute;top: 6rem;text-align: center;width: max-content;}.block1app{visibility: hidden;}.block1pc{visibility: hidden;}.block2:hover,.block3:hover,.block4:hover,.block5:hover,.block6:hover,.block7:hover,.block8:hover,.block9:hover,.block10:hover,.block11:hover,.block12:hover{transition-duration: 0.3s;box-shadow: 0px 1px 2px rgba(0,0,0,0.7);transform: translateY(2px);color:#dfdfdf;}</style>'));
     //body
     $("body").append($('<style type="text/css">.Nsb_pw {width: auto;margin: 0 2rem;}</style>'));
     //left side nav
@@ -43,7 +44,7 @@
     //iframe code
     $("body").append($('<script>function JsMod(htmlurl,tmpWidth,tmpHeight){let inPage = document.createElement("iframe");;inPage.id = "SimPage";let SimPage = document.createElement("div");SimPage.id = "SimPageOutline";let toolbar = document.createElement("div");toolbar.innerHTML=\'<a href="javascript:closeIframe();" class="closeButton"><div class="closeButton">×</div></a>\';SimPage.appendChild(toolbar);SimPage.appendChild(inPage);if(!document.getElementById("SimPage")){if(document.getElementById("dataList")){let dataList = document.getElementById("dataList");dataList.after(SimPage);dataList.style = "display:none;";}if(document.getElementsByClassName("Nsb_r_list Nsb_table")[0].id!="dataList"){let table = document.getElementsByClassName("Nsb_r_list Nsb_table")[0];table.after(SimPage);table.style = "display:none;";}htmlurl=getRandomUrl(htmlurl);inPage.src = htmlurl;}}</script>'));
     //closeIframe
-    $("body").append($('<script>function closeIframe(){if(!$("#SimPage")[0]&&window.parent.$("#SimPage")[0]){let parent = window.parent;if(parent.document.getElementById("dataList")){parent.document.getElementById("dataList").style = "";}if(parent.document.getElementsByClassName("Nsb_r_list Nsb_table")[0].id!="dataList"){parent.document.getElementsByClassName("Nsb_r_list Nsb_table")[0].style = "";}parent.document.getElementById("SimPageOutline").remove();}else if($(".Nsb_r_list,.Nsb_table")[0]){if(document.getElementById("dataList")){document.getElementById("dataList").style = "";}if(document.getElementsByClassName("Nsb_r_list Nsb_table")[0].id!="dataList"){document.getElementsByClassName("Nsb_r_list Nsb_table")[0].style = "";}document.getElementById("SimPageOutline").remove();}}</script>'));
+    $("body").append($('<script>function closeIframe(){if(!document.getElementById("SimPage")&&window.parent.document.getElementById("SimPage")){let parent = window.parent;if(parent.document.getElementById("dataList")){parent.document.getElementById("dataList").style = "";}if(parent.document.getElementsByClassName("Nsb_r_list Nsb_table")[0].id!="dataList"){parent.document.getElementsByClassName("Nsb_r_list Nsb_table")[0].style = "";}parent.document.getElementById("SimPageOutline").remove();}else if(document.getElementsByClassName("Nsb_r_list Nsb_table")[0]){if(document.getElementById("dataList")){document.getElementById("dataList").style = "";}if(document.getElementsByClassName("Nsb_r_list Nsb_table")[0].id!="dataList"){document.getElementsByClassName("Nsb_r_list Nsb_table")[0].style = "";}document.getElementById("SimPageOutline").remove();}}</script>'));
 
     if(document.getElementById("kc")){
         document.getElementById("kc").remove();
@@ -104,8 +105,8 @@
     }
     //SimPage
     //patch an added blank page
-    let script = $("script");
-    let length = $("script").length;
+        let script = document.getElementsByTagName("script");
+    let length = script.length;
     for(let i=1;i<=length;i++){
         if(script[i-1].innerHTML.search("window.close()") != -1){
             closeIframe();
@@ -131,11 +132,6 @@
             }
         }
     }
-        // if(document.getElementsByTagName("font").length<3&&document.getElementsByTagName("font")[0]){
-        //     let font = document.getElementsByTagName("font")[0];
-        //     font.className = "tips";
-        //     font.innerHTML = "*必填";
-        // }
     //setup homepage icons
     if(document.getElementsByClassName("block1")[0]){
         let icon1 = document.createElement("span");
@@ -190,32 +186,46 @@
         //add title for hide names func
         document.getElementsByClassName("icon-yonghu")[0].title="点击切换个人信息展示";
     }
-    //name color reset
-    if(document.getElementById("Top1_divLoginName")){
+    //hide personal info
+        if(document.getElementById("Top1_divLoginName")){
+        //name color reset
         document.getElementById("Top1_divLoginName").style="";
         document.getElementById("Top1_divLoginName").title = "点击切换个人信息展示";
-    //hide personal info
         let name_top = document.getElementById("Top1_divLoginName");
         let origin_name_top = name_top.innerHTML;
+        if($.cookie("name_top")=="hidden"){
+            name_top.innerHTML = "个人信息已隐藏";
+        }
         let name_inner;
-        var origin_name_inner;
+        let origin_name_inner;
         if(document.getElementsByClassName("block1text")[0]){
             name_inner = document.getElementsByClassName("block1text")[0];
             origin_name_inner= name_inner.innerHTML;
+            if($.cookie("name_inner")=="hidden"){
+                name_inner.innerHTML = "个人信息已隐藏";
+            }
             document.getElementsByClassName("icon-yonghu")[0].addEventListener("click", name_hide);
         }
         function name_hide_top(){
             if(origin_name_top==name_top.innerHTML){
                 name_top.innerHTML = "个人信息已隐藏";
+                $.cookie('name_top', 'hidden', {path:'/'});
+                $.cookie('name_inner', 'hidden', {path:'/'});
             }else{
                 name_top.innerHTML = origin_name_top;
+                $.removeCookie('name_top', {path:'/'});
+                $.removeCookie('name_inner', {path:'/'});
             }
         }
         function name_hide_inner(){
             if(origin_name_inner==name_inner.innerHTML){
                 name_inner.innerHTML = "个人信息已隐藏";
+                $.cookie('name_top', 'hidden', {path:'/'});
+                $.cookie('name_inner', 'hidden', {path:'/'});
             }else{
                 name_inner.innerHTML = origin_name_inner;
+                $.removeCookie('name_top', {path:'/'});
+                $.removeCookie('name_inner', {path:'/'});
             }
         }
         function name_hide(){
