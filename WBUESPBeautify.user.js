@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WBUESPBeautify
 // @namespace    http://tampermonkey.net/
-// @version      0.8.30
+// @version      0.8.35
 // @description  WBUESP美化
 // @author       Simprole
 // @match        http://jw.wbu.edu.cn/jsxsd/*
@@ -65,11 +65,18 @@
         let kbcontent,kbcontent1;
         let kbsort = new Array();
         if(!$(".Nsb_layout_r")[0]){
+            let classLists_eg = document.createElement("div");
+            let classLists;
             for(let i=1;i<=length;i++){
+                classLists = classLists_eg.cloneNode(true);
                 kbcontent1 = $(".kbcontent1")[i-1];
                 if(!kbsort[kbcontent1.childNodes[0].data]){
                     kbsort[kbcontent1.childNodes[0].data] = randomColorPick();
                 }
+                classLists.innerHTML = kbcontent1.lastChild.data;
+                classLists.innerHTML = classLists.innerHTML.replaceAll(",","<br>");
+                kbcontent1.lastChild.remove();
+                kbcontent1.lastChild.after(classLists);
                 kbcontent1.style = "background-color:"+kbsort[kbcontent1.childNodes[0].data];
             }
         }else{
