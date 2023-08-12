@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WBUESPBeautify
 // @namespace    http://tampermonkey.net/
-// @version      0.8.45
+// @version      0.8.50
 // @description  WBUESP美化
 // @author       Simprole
 // @match        http://jw.wbu.edu.cn/jsxsd/*
@@ -85,18 +85,35 @@
             }
         }
     }
-    if($(".kbcontent1")[0]){
-        let length = $(".kbcontent1").length;
+        if($(".kbcontent1")[0]){
         let kbcontent,kbcontent1;
         let kbsort = new Array();
         if(!$(".Nsb_layout_r")[0]){
             let classLists_eg = document.createElement("div");
-            let classLists;
-            let tempJson;
-            let hslDarker;
+            classLists_eg.className = "classLists";
+            let classLists,tempJson,hslDarker;
+            let tr = $("#kbtable")[0].getElementsByTagName("tr");
+            let th = tr[0].children;
+            let length = th.length;
+            let tr_length = tr.length;
+            for(let i=1;i<=length;i++){
+                if(th[i-1].colSpan==7){
+                    th[i-1].colSpan = 6;
+                }
+            }
+            let td = tr[1].children;
+            length = td.length;
+            for(let i=1;i<=length;i++){
+                if(td[i-1].innerHTML=='13'){
+                    length--;
+                    for(let o=2;o<=tr_length;o++){
+                        tr[o-1].children[i-1].remove();
+                    }
+                }
+            }
+            length = $(".kbcontent1").length;
             for(let i=1;i<=length;i++){
                 classLists = classLists_eg.cloneNode(true);
-                classLists.className = "classLists";
                 kbcontent1 = $(".kbcontent1")[i-1];
                 if(!kbsort[kbcontent1.childNodes[0].data]){
                     kbsort[kbcontent1.childNodes[0].data] = randomColorPick();
@@ -111,19 +128,22 @@
                 tempJson = kbsort[kbcontent1.childNodes[0].data];
                 if(classLists.innerHTML.search(",")!=-1){
                     if(classLists.innerHTML.lastIndexOf(",")>classLists.innerHTML.lastIndexOf("(")&&classLists.innerHTML.slice(classLists.innerHTML.indexOf(","),classLists.innerHTML.lastIndexOf(",")+1).indexOf(")")==-1){
-                        // classLists.innerHTML = classLists.innerHTML.replaceAll(",","、");
                     }else{
-                        if(classLists.innerHTML.lastIndexOf(",")>classLists.innerHTML.lastIndexOf("(")){
-                            let replaced = classLists.innerHTML.slice(0,classLists.innerHTML.lastIndexOf("(")).replaceAll(",","<br>");
-                            replaced += classLists.innerHTML.slice(classLists.innerHTML.lastIndexOf("(")).replaceAll(",","、");
-                            classLists.innerHTML = replaced;
-                        }else if(classLists.innerHTML.slice(0,classLists.innerHTML.lastIndexOf("(")).search(/[0-9]/)!=-1){
-                            classLists.innerHTML = classLists.innerHTML.replaceAll(",","<br>");
+                        if(classLists.innerHTML.slice(0,classLists.innerHTML.lastIndexOf("(")).search(/[0-9]/)==-1){
+                            classLists.className = '';
+                        }else{
+                            if(classLists.innerHTML.lastIndexOf(",")>classLists.innerHTML.lastIndexOf("(")){
+                                let replaced = classLists.innerHTML.slice(0,classLists.innerHTML.lastIndexOf("(")).replaceAll(",","<br>");
+                                replaced += classLists.innerHTML.slice(classLists.innerHTML.lastIndexOf("("));
+                                classLists.innerHTML = replaced;
+                            }else{
+                                classLists.innerHTML = classLists.innerHTML.replaceAll(",","<br>");
+                            }
+                            hslDarker = "hsl(" + tempJson.hue + ", " + tempJson.sat + "%, " + (tempJson.light - 10) + "%)";
+                            classLists.style = "background-color:"+hslDarker;
                         }
-                        hslDarker = "hsl(" + tempJson.hue + ", " + tempJson.sat + "%, " + (tempJson.light - 10) + "%)";
-                        classLists.style = "background-color:"+hslDarker;
-                    }
-                }
+                      }
+                   }
                 if(kbcontent1.lastChild.data.search(",")!=-1){
                     kbcontent1.lastChild.remove();
                     kbcontent1.lastChild.after(classLists);
